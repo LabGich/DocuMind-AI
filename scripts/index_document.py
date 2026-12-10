@@ -11,7 +11,6 @@ from documind_ai.ai.embedding_service import EmbeddingService
 from documind_ai.schemas.document import DocumentChunk
 from documind_ai.vector_store.chroma_store import ChromaStore
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 
@@ -20,17 +19,12 @@ def index_document(document_id: str) -> int:
     processed_path = PROCESSED_DIR / f"{document_id}.json"
 
     if not processed_path.exists():
-        raise FileNotFoundError(
-            f"Processed document not found: {processed_path}"
-        )
+        raise FileNotFoundError(f"Processed document not found: {processed_path}")
 
     with processed_path.open("r", encoding="utf-8") as file:
         payload = json.load(file)
 
-    chunks = [
-        DocumentChunk.model_validate(item)
-        for item in payload["chunks"]
-    ]
+    chunks = [DocumentChunk.model_validate(item) for item in payload["chunks"]]
 
     if not chunks:
         raise ValueError("The document contains no chunks to index.")
@@ -38,11 +32,9 @@ def index_document(document_id: str) -> int:
     embedding_service = EmbeddingService()
     vector_store = ChromaStore()
 
-    embeddings = embedding_service.embed_documents(
-        [chunk.text for chunk in chunks]
-    )
+    embeddings = embedding_service.embed_documents([chunk.text for chunk in chunks])
 
-    stored_count = vector_store.add_document_chunks(
+    stored_count = vector_store.replace_document_chunks(
         document_id=document_id,
         chunks=chunks,
         embeddings=embeddings,

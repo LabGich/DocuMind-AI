@@ -6,14 +6,13 @@ from google.genai import types
 
 from documind_ai.ai.exceptions import (
     EmbeddingConfigurationError,
-    EmbeddingGenerationError
+    EmbeddingGenerationError,
 )
 from documind_ai.core.config import get_settings
 
 
 class EmbeddingService:
     """Generate normalized text embeddings using Gemini."""
-
 
     # Why inject the client?
     # allows us to pass a fake Gemini client during unit tests
@@ -22,17 +21,13 @@ class EmbeddingService:
         self.settings = get_settings()
 
         if not self.settings.gemini_api_key:
-            raise EmbeddingConfigurationError(
-                "GEMINI_API_KEY is not configured."
-            )
+            raise EmbeddingConfigurationError("GEMINI_API_KEY is not configured.")
 
         self.model = self.settings.gemini_embedding_model
         self.dimension = self.settings.embedding_dimension
         self.batch_size = 16
 
-        self.client = client or genai.Client(
-            api_key=self.settings.gemini_api_key
-        )
+        self.client = client or genai.Client(api_key=self.settings.gemini_api_key)
 
     # Why normalize the vectors?
     # The 768-dimensional output is shorter than the model's default 3072 dimensions
@@ -71,9 +66,7 @@ class EmbeddingService:
             )
 
             if not response.embeddings:
-                raise EmbeddingGenerationError(
-                    "Gemini returned no embeddings."
-                )
+                raise EmbeddingGenerationError("Gemini returned no embeddings.")
 
             vectors = []
 
@@ -117,14 +110,12 @@ class EmbeddingService:
             return []
 
         if any(not text.strip() for text in texts):
-            raise ValueError(
-                "Document texts must not contain empty strings."
-            )
+            raise ValueError("Document texts must not contain empty strings.")
 
         embeddings = []
 
         for start in range(0, len(texts), self.batch_size):
-            batch = texts[start:start + self.batch_size]
+            batch = texts[start : start + self.batch_size]
 
             embeddings.extend(
                 self._embed_batch(

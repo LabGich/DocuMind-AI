@@ -37,9 +37,7 @@ def get_settings() -> Settings:
         raise ValueError("GEMINI_EMBEDDING_MODEL cannot be empty.")
 
     if embedding_dimension not in {768, 1536, 3072}:
-        raise ValueError(
-            "Embedding dimension must be 768, 1536, or 3072."
-        )
+        raise ValueError("Embedding dimension must be 768, 1536, or 3072.")
 
     if not chroma_persist_directory:
         raise ValueError("CHROMA_PERSIST_DIRECTORY cannot be empty.")
@@ -49,5 +47,5 @@ def get_settings() -> Settings:
         gemini_model=model,
         gemini_embedding_model=gemini_embedding_model,
         embedding_dimension=embedding_dimension,
-        chroma_persist_directory=chroma_persist_directory
+        chroma_persist_directory=chroma_persist_directory,
     )

@@ -22,6 +22,7 @@ class DocumentChunk(BaseModel):
 
         return self
 
+
 class RetrievedChunk(BaseModel):
     """A document chunk returned by semantic retrieval."""
 
@@ -33,4 +34,3 @@ class RetrievedChunk(BaseModel):
     page_number: int
     text: str
     distance: float
-    

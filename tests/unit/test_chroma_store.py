@@ -113,18 +113,13 @@ def test_search_can_filter_by_document(
         document_id="document-001",
     )
 
-    assert all(
-        result.document_id == "document-001"
-        for result in results
-    )
+    assert all(result.document_id == "document-001" for result in results)
 
 
 def test_search_empty_collection_returns_empty_list(
     chroma_store,
 ):
-    results = chroma_store.search(
-        query_embedding=[1.0] + [0.0] * 767
-    )
+    results = chroma_store.search(query_embedding=[1.0] + [0.0] * 767)
 
     assert results == []
 
@@ -147,3 +142,53 @@ def test_wrong_vector_dimension_is_rejected(
 ):
     with pytest.raises(VectorDimensionMismatchError):
         chroma_store.search([1.0, 0.0])
+
+
+
+def test_replace_document_chunks_removes_obsolete_vectors(
+    chroma_store,
+    sample_chunks,
+    sample_embeddings,
+):
+    document_id = "document-001"
+
+    # First index the original two chunks.
+    chroma_store.add_document_chunks(
+        document_id,
+        sample_chunks,
+        sample_embeddings,
+    )
+
+    assert chroma_store.count() == 2
+
+    # Simulate reprocessing with a completely different chunk.
+    updated_chunk = DocumentChunk(
+        chunk_id="chunk-003",
+        chunk_index=0,
+        page_number=1,
+        text="Updated financial reconciliation content.",
+        char_start=0,
+        char_end=42,
+    )
+
+    updated_embedding = [0.0] * 768
+    updated_embedding[2] = 1.0
+
+    # Replace the old vectors with the updated chunk.
+    stored = chroma_store.replace_document_chunks(
+        document_id,
+        [updated_chunk],
+        [updated_embedding],
+    )
+
+    assert stored == 1
+    assert chroma_store.count() == 1
+
+    # Verify that only the new chunk remains.
+    results = chroma_store.collection.get(
+        where={"document_id": document_id},
+    )
+
+    assert results["ids"] == [
+        f"{document_id}:{updated_chunk.chunk_id}"
+    ]

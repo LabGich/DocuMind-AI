@@ -20,10 +20,7 @@ class FakeModels:
 
         return SimpleNamespace(
             embeddings=[
-                SimpleNamespace(
-                    values=[3.0, 4.0, 0.0] + [0.0] * 765
-                )
-                for _ in texts
+                SimpleNamespace(values=[3.0, 4.0, 0.0] + [0.0] * 765) for _ in texts
             ]
         )
 
@@ -52,14 +49,12 @@ def embedding_service(monkeypatch):
 def test_embed_documents_returns_normalized_vectors(
     embedding_service,
 ):
-    vectors = embedding_service.embed_documents(
-        ["First document", "Second document"]
-    )
+    vectors = embedding_service.embed_documents(["First document", "Second document"])
 
     assert len(vectors) == 2
     assert len(vectors[0]) == 768
 
-    magnitude = sum(value ** 2 for value in vectors[0]) ** 0.5
+    magnitude = sum(value**2 for value in vectors[0]) ** 0.5
 
     assert magnitude == pytest.approx(1.0)
 
