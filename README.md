@@ -55,6 +55,33 @@ Why 768 dimensions? Google's documentation recommends 768, 1536 or 3072 dimensio
 
 DocuMind AI sends document texts in small batches. The google-genai SDK supports multiple text inputs for gemini-embedding-001; DocuMind AI uses batches of 16 rather than sending an unnecessarily large request.
 
+## Understand the RAG Pipeline
+
+1. Retriever: Finds relevant chunks using Gemini embeddings and ChromaDB.
+2. Context builder: Organises retrieved evidence, optionally including neighbouring chunks.
+3. Prompt builder: Constructs instructions and evidence for Gemini.
+4. RAG service: Generates answers grounded in retrieved evidence.
+5. Source attribution: Returns document IDs, page numbers and supporting excerpts.
+6. Abstention: Tells the user when the uploaded documents don't contain sufficient evidence.
+
+## THe RAG Architecture
+
+                  User question
+                        |
+                  Retriever
+Embeds the question and searches ChromaDB for relevant chunks.
+                        |
+                  Context builder
+Organises retrieved chunks, expands neighbouring context where useful and prepares source references.
+                        |
+                  Prompt builder
+Combines the question, evidence and grounding instructions.
+                        |
+                  RAG service
+Coordinates the pipeline and calls the Gemini language model.
+                        |
+        Grounded answer + source references
+
 ## Setup
 
 1. Install dependencies:
