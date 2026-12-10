@@ -3,7 +3,7 @@ from documind_ai.ai.llm_service import generate_response
 
 def main() -> None:
     prompt = (
-        "Explain what a PDF document is in two short sentences. "
+        "Which model are you? What do you excel at?"
         "Keep the explanation suitable for a beginner."
     )
 
