@@ -21,3 +21,16 @@ class DocumentChunk(BaseModel):
             raise ValueError("char_end must br greater than char_start.")
 
         return self
+
+class RetrievedChunk(BaseModel):
+    """A document chunk returned by semantic retrieval."""
+
+    model_config = ConfigDict(frozen=True)
+
+    chunk_id: str
+    document_id: str
+    chunk_index: int
+    page_number: int
+    text: str
+    distance: float
+    
