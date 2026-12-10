@@ -1,4 +1,3 @@
-
 import json
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
@@ -7,7 +6,6 @@ from uuid import uuid4
 
 from documind_ai.documents.pdf_processor import extract_pages
 from documind_ai.documents.text_chunker import chunk_text, clean_text
-
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 

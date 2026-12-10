@@ -1,5 +1,5 @@
-import re
 
+import re
 from dataclasses import dataclass
 
 
@@ -10,47 +10,40 @@ class TextChunk:
     char_start: int
     char_end: int
 
+
 def clean_text(text: str) -> str:
     """Normalize extracted PDF text without removing useful punctuation."""
 
     text = text.replace("\x00", "")
     text = text.replace("\u00a0", " ")
 
-    # Normalize line endings
-    text = text.replace("\r\n", "\n").replace("\r, \n")
+    # Normalize line endings.
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
 
-     # Collapse excessive whitespace within lines.
+    # Normalize whitespace within each line.
     lines = [
         re.sub(r"[ \t]+", " ", line).strip()
         for line in text.split("\n")
     ]
 
-    # Remove excessive blank lines.
-    cleaned = "\n".join(
-        line for line in lines if line
-    )
+    # Remove empty lines and surrounding whitespace.
+    cleaned = "\n".join(line for line in lines if line)
 
     return cleaned.strip()
+
 
 def chunk_text(
     text: str,
     chunk_size: int = 1000,
     overlap: int = 150,
 ) -> list[TextChunk]:
-    """
-    Divide text into overlapping chunks.
+    """Split text into overlapping chunks while preserving character offsets."""
 
-    Chunk boundaries prefer whitespace to avoid splitting words.
-
-    Character offsets refer to the cleaned input text.
-    """
     if chunk_size <= 0:
         raise ValueError("chunk_size must be greater than zero.")
 
     if overlap < 0 or overlap >= chunk_size:
-        raise ValueError(
-            "overlap must be non-negative and smaller than chunk_size."
-        )
+        raise ValueError("overlap must be between zero and chunk_size - 1.")
 
     text = text.strip()
 
@@ -67,7 +60,6 @@ def chunk_text(
         if end < len(text):
             minimum_boundary = start + int(chunk_size * 0.7)
 
-            # Prefer a line break or space near the end of the chunk.
             newline_boundary = text.rfind(
                 "\n", minimum_boundary, end
             )
@@ -104,7 +96,6 @@ def chunk_text(
         if end >= len(text):
             break
 
-        # Move forward while retaining the requested overlap.
         next_start = max(end - overlap, start + 1)
         start = next_start
 

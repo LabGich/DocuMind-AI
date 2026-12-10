@@ -24,9 +24,10 @@ class FakeChat:
 
 
 class FakeOpenAI:
-    def __init__(self, api_key, base_url):
+    def __init__(self, api_key, base_url, **kwargs):
         self.api_key = api_key
         self.base_url = base_url
+        self.configuration = kwargs
         self.chat = FakeChat()
 
 

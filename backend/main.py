@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 
+from backend.routes.documents import router as documents_router
 from backend.routes.health import router as health_router
 
 app = FastAPI(
@@ -19,3 +20,4 @@ async def home() -> dict[str, str]:
 
 
 app.include_router(health_router, prefix="/api/v1")
+app.include_router(documents_router, prefix="/api/v1/documents", tags=["Documents"])

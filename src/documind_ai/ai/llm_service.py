@@ -19,7 +19,12 @@ def generate_response(
 
     settings = get_settings()
 
-    client = OpenAI(api_key=settings.gemini_api_key, base_url=GEMINI_BASE_URL, max_retries=5, timeout=60.0)
+    client = OpenAI(
+        api_key=settings.gemini_api_key,
+        base_url=GEMINI_BASE_URL,
+        max_retries=5,
+        timeout=60.0,
+    )
 
     response = client.chat.completions.create(
         model=settings.gemini_model,
