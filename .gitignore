@@ -1,0 +1,32 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv
+
+# Environment variables
+.env
+.env.*
+
+# Allow example configuration
+!.env.example
+
+# Generated application data
+data/*
+!data/.gitkeep
+
+# ChromaDB
+chroma_data/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

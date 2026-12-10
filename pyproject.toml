@@ -1,0 +1,42 @@
+
+[project]
+name = "documind-ai"
+version = "0.1.0"
+description = "An AI-powered document intelligence assistant using retrieval-augmented generation."
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+    { name = "LabGich", email = "labradorgichohi@gmail.com" }
+]
+dependencies = [
+    "chromadb>=1.5.9",
+    "fastapi>=0.166.0",
+    "openai>=3.66.0",
+    "pymupdf>=2.2",
+    "python-dotenv>=1.2.4",
+    "python-multipart>=0.0.34",
+    "streamlit>=1.68.0",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

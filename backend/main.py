@@ -1,0 +1,21 @@
+from fastapi import FastAPI
+
+from backend.routes.health import router as health_router
+
+app = FastAPI(
+    title="DocuMind AI",
+    description="An AI-powered document intelligence assistanr.",
+    version="0.1.0",
+)
+
+
+@app.get("/", tags=["General"])
+async def home() -> dict[str, str]:
+    return {
+        "application": "DocuMind AI",
+        "message": "Welcome to DocuMind AI server",
+        "version": "0.1.0",
+    }
+
+
+app.include_router(health_router, prefix="/api/v1")
