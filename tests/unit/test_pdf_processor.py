@@ -1,4 +1,4 @@
-import fitz
+import pymupdf
 import pytest
 
 from documind_ai.documents.pdf_processor import (
@@ -9,7 +9,7 @@ from documind_ai.documents.pdf_processor import (
 
 
 def create_pdf_bytes() -> bytes:
-    document = fitz.open()
+    document = pymupdf.open()
 
     first_page = document.new_page()
     first_page.insert_text(
@@ -50,7 +50,7 @@ def test_extract_pages_rejects_invalid_pdf():
 
 
 def test_extract_pages_rejects_pdf_without_text():
-    document = fitz.open()
+    document = pymupdf.open()
     document.new_page()
 
     pdf_bytes = document.tobytes()

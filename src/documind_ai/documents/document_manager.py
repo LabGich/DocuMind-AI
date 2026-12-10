@@ -1,26 +1,16 @@
 import json
-from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 from uuid import uuid4
 
 from documind_ai.documents.pdf_processor import extract_pages
 from documind_ai.documents.text_chunker import chunk_text, clean_text
+from documind_ai.schemas.document import DocumentChunk
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
 UPLOAD_DIR = PROJECT_ROOT / "data" / "uploads"
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
-
-
-@dataclass(frozen=True)
-class DocumentChunk:
-    chunk_id: str
-    chunk_index: int
-    page_number: int
-    text: str
-    char_start: int
-    char_end: int
 
 
 def ingest_pdf(
@@ -78,7 +68,7 @@ def ingest_pdf(
         "chunk_count": len(document_chunks),
         "chunk_size": chunk_size,
         "overlap": overlap,
-        "chunks": [asdict(chunk) for chunk in document_chunks],
+        "chunks": [chunk.model_dump() for chunk in document_chunks],
     }
 
     UPLOAD_DIR.mkdir(parents=True, exist_ok=True)

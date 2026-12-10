@@ -1,12 +1,12 @@
 import json
 
-import fitz
+import pymupdf
 
 from documind_ai.documents import document_manager
 
 
 def create_pdf_bytes() -> bytes:
-    document = fitz.open()
+    document = pymupdf.open()
 
     page = document.new_page()
     page.insert_text(

@@ -11,7 +11,8 @@ class Settings:
     gemini_model: str
 
 
-@lru_cache  # caches the results of the func, no need to reload the service everytime its requested
+# caches the results of the func, no need to reload the service everytime its requested
+@lru_cache
 def get_settings() -> Settings:
     load_dotenv()
 

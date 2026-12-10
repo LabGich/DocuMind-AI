@@ -1,4 +1,3 @@
-
 import re
 from dataclasses import dataclass
 
@@ -21,10 +20,7 @@ def clean_text(text: str) -> str:
     text = text.replace("\r\n", "\n").replace("\r", "\n")
 
     # Normalize whitespace within each line.
-    lines = [
-        re.sub(r"[ \t]+", " ", line).strip()
-        for line in text.split("\n")
-    ]
+    lines = [re.sub(r"[ \t]+", " ", line).strip() for line in text.split("\n")]
 
     # Remove empty lines and surrounding whitespace.
     cleaned = "\n".join(line for line in lines if line)
@@ -60,12 +56,8 @@ def chunk_text(
         if end < len(text):
             minimum_boundary = start + int(chunk_size * 0.7)
 
-            newline_boundary = text.rfind(
-                "\n", minimum_boundary, end
-            )
-            space_boundary = text.rfind(
-                " ", minimum_boundary, end
-            )
+            newline_boundary = text.rfind("\n", minimum_boundary, end)
+            space_boundary = text.rfind(" ", minimum_boundary, end)
 
             boundary = max(newline_boundary, space_boundary)
 
