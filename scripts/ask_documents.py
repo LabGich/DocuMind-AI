@@ -1,4 +1,5 @@
-# Before connecting RAG to FastAPI, let's prove the entire pipeline works independently
+# Before connecting RAG to FastAPI
+# let's prove the entire pipeline works independently
 
 
 import argparse

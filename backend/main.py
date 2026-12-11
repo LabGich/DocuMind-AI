@@ -5,7 +5,7 @@ from backend.routes.health import router as health_router
 
 app = FastAPI(
     title="DocuMind AI",
-    description="An AI-powered document intelligence assistanr.",
+    description="An AI-powered document intelligence assistant.",
     version="0.1.0",
 )
 

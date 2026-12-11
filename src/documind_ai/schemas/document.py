@@ -1,4 +1,4 @@
-# this file contains validated shared schemas
+# this file contains validated, reusable application-shared schemas
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
