@@ -3,7 +3,7 @@ from documind_ai.ai.llm_service import generate_response
 
 def main() -> None:
     prompt = (
-        "Explain what embedding is in AI engineering?"
+        "What is a vector database?"
         "Keep the explanation suitable for a beginner."
     )
 
