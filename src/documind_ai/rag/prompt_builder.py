@@ -1,4 +1,3 @@
-
 from documind_ai.rag.context_builder import EvidenceContext
 from documind_ai.rag.exceptions import PromptBuildingError
 
@@ -68,6 +67,4 @@ class PromptBuilder:
                         Follow the system instructions and return the required JSON response.
                     """
         except Exception as exc:
-            raise PromptBuildingError(
-                "Failed to construct the RAG prompt."
-            ) from exc
+            raise PromptBuildingError("Failed to construct the RAG prompt.") from exc

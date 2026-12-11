@@ -1,4 +1,3 @@
-
 import json
 import re
 
@@ -12,7 +11,6 @@ from documind_ai.schemas.rag import (
     RAGAnswer,
     SourceReference,
 )
-
 
 # no results means abstention: we do not call Gemini when retrieval returns nothing
 ABSTENTION_ANSWER = (
@@ -114,26 +112,17 @@ class RAGService:
             )
 
         # Resolve model-selected chunk IDs against actual retrieved chunks.
-        chunks_by_id = {
-            chunk.chunk_id: chunk
-            for chunk in context.chunks
-        }
+        chunks_by_id = {chunk.chunk_id: chunk for chunk in context.chunks}
 
         if not model_answer.cited_chunk_ids:
             raise AnswerGenerationError(
                 "The model answered without citing supporting evidence."
             )
 
-        if len(set(model_answer.cited_chunk_ids)) != len(
-            model_answer.cited_chunk_ids
-        ):
-            raise AnswerGenerationError(
-                "The model returned duplicate citation IDs."
-            )
+        if len(set(model_answer.cited_chunk_ids)) != len(model_answer.cited_chunk_ids):
+            raise AnswerGenerationError("The model returned duplicate citation IDs.")
 
-        unknown_ids = (
-            set(model_answer.cited_chunk_ids) - set(chunks_by_id)
-        )
+        unknown_ids = set(model_answer.cited_chunk_ids) - set(chunks_by_id)
 
         if unknown_ids:
             raise AnswerGenerationError(

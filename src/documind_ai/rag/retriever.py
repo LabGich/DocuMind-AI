@@ -1,4 +1,3 @@
-
 from documind_ai.ai.embedding_service import EmbeddingService
 from documind_ai.rag.exceptions import RetrieverError
 from documind_ai.schemas.document import RetrievedChunk

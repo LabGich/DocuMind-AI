@@ -144,7 +144,6 @@ def test_wrong_vector_dimension_is_rejected(
         chroma_store.search([1.0, 0.0])
 
 
-
 def test_replace_document_chunks_removes_obsolete_vectors(
     chroma_store,
     sample_chunks,
@@ -189,6 +188,4 @@ def test_replace_document_chunks_removes_obsolete_vectors(
         where={"document_id": document_id},
     )
 
-    assert results["ids"] == [
-        f"{document_id}:{updated_chunk.chunk_id}"
-    ]
+    assert results["ids"] == [f"{document_id}:{updated_chunk.chunk_id}"]

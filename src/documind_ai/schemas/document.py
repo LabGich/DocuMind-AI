@@ -18,7 +18,7 @@ class DocumentChunk(BaseModel):
     @model_validator(mode="after")
     def validate_character_offsets(self):
         if self.char_end <= self.char_start:
-            raise ValueError("char_end must br greater than char_start.")
+            raise ValueError("char_end must be greater than char_start.")
 
         return self
 
