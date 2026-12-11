@@ -1,4 +1,3 @@
-
 """CLI for indexing an already processed document."""
 
 import argparse
