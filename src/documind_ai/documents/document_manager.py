@@ -1,10 +1,7 @@
-
 import json
 from datetime import UTC, datetime
 from pathlib import Path
 from uuid import uuid4
-
-from pydantic import ValidationError
 
 from documind_ai.documents.exceptions import (
     DocumentNotFoundError,
@@ -138,11 +135,7 @@ def get_document(document_id: str) -> dict:
 
     payload = load_processed_document(document_id)
 
-    return {
-        key: value
-        for key, value in payload.items()
-        if key != "chunks"
-    }
+    return {key: value for key, value in payload.items() if key != "chunks"}
 
 
 def list_documents() -> list[dict]:

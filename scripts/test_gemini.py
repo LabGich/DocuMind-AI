@@ -2,10 +2,7 @@ from documind_ai.ai.llm_service import generate_response
 
 
 def main() -> None:
-    prompt = (
-        "What is a vector database?"
-        "Keep the explanation suitable for a beginner."
-    )
+    prompt = "What is a vector database?Keep the explanation suitable for a beginner."
 
     print("Sending request to Gemini...\n")
 

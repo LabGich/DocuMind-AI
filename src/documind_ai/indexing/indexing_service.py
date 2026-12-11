@@ -1,4 +1,3 @@
-
 """Application service for indexing processed documents."""
 
 from pydantic import ValidationError
@@ -27,8 +26,7 @@ class IndexingService:
 
         try:
             chunks = [
-                DocumentChunk.model_validate(item)
-                for item in payload.get("chunks", [])
+                DocumentChunk.model_validate(item) for item in payload.get("chunks", [])
             ]
 
         except (ValidationError, TypeError) as exc:
@@ -41,9 +39,7 @@ class IndexingService:
         if not chunks:
             from documind_ai.documents.exceptions import ProcessedDocumentError
 
-            raise ProcessedDocumentError(
-                "The document contains no chunks to index."
-            )
+            raise ProcessedDocumentError("The document contains no chunks to index.")
 
         embeddings = self.embedding_service.embed_documents(
             [chunk.text for chunk in chunks]

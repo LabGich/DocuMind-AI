@@ -18,8 +18,10 @@ class EncryptedPDFError(PDFProcessingError):
 class NoExtractableTextError(PDFProcessingError):
     """Raised when a PDF contains no extractable text."""
 
+
 class DocumentNotFoundError(DocumentError):
     """Raised when a processed document cannot be found."""
+
 
 class ProcessedDocumentError(DocumentError):
     """Raised when a processed document's data is missing or invalid."""
