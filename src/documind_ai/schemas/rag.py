@@ -1,3 +1,5 @@
+# this file contains validated, reusable application-shared schemas
+
 from pydantic import BaseModel, ConfigDict, Field
 
 
