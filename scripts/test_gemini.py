@@ -3,7 +3,7 @@ from documind_ai.ai.llm_service import generate_response
 
 def main() -> None:
     prompt = (
-        "Which model are you? What do you excel at?"
+        "Explain what embedding is in AI engineering?"
         "Keep the explanation suitable for a beginner."
     )
 
