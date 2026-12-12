@@ -1,4 +1,3 @@
-
 import pytest
 from pydantic import ValidationError
 
@@ -81,3 +80,8 @@ def test_index_response():
 
     assert response.stored_count == 5
     assert response.total_vectors == 20
+
+
+def test_ask_request_rejects_whitespace_question():
+    with pytest.raises(ValidationError):
+        AskRequest(question="   ")

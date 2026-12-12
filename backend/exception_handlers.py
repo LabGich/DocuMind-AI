@@ -1,4 +1,3 @@
-
 """Translate application exceptions into safe HTTP responses."""
 
 import logging
@@ -15,8 +14,6 @@ from documind_ai.core.exceptions import (
 )
 from documind_ai.documents.exceptions import (
     DocumentNotFoundError,
-    EncryptedPDFError,
-    InvalidPDFError,
     NoExtractableTextError,
     PDFProcessingError,
     ProcessedDocumentError,
@@ -84,9 +81,7 @@ async def service_unavailable_handler(
     return JSONResponse(
         status_code=503,
         content={
-            "detail": (
-                "A required application service is temporarily unavailable."
-            )
+            "detail": ("A required application service is temporarily unavailable.")
         },
     )
 

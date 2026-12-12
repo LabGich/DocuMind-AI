@@ -1,4 +1,3 @@
-
 """FastAPI dependencies for application services."""
 
 from documind_ai.indexing.indexing_service import IndexingService

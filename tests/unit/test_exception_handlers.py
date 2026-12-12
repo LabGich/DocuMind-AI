@@ -1,4 +1,3 @@
-
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
@@ -80,9 +79,7 @@ def test_corrupted_document_returns_safe_500():
     response = client.get("/corrupted")
 
     assert response.status_code == 500
-    assert response.json()["detail"] == (
-        "The stored document could not be processed."
-    )
+    assert response.json()["detail"] == ("The stored document could not be processed.")
     assert "Internal storage details" not in response.text
 
 

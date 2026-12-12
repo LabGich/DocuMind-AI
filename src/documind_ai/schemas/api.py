@@ -1,4 +1,3 @@
-
 """Pydantic schemas defining the DocuMind AI HTTP API contracts."""
 
 from datetime import datetime
@@ -63,7 +62,7 @@ class AskRequest(BaseModel):
             raise ValueError("Question cannot contain only whitespace.")
 
         return value.strip()
-    
+
 
 class AskResponse(APIResponse):
     """Grounded answer returned by the RAG application."""
