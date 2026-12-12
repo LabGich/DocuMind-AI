@@ -3,7 +3,7 @@
 
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from documind_ai.schemas.rag import SourceReference
 
@@ -56,6 +56,14 @@ class AskRequest(BaseModel):
     n_results: int = Field(default=5, ge=1, le=20)
     document_id: str | None = None
 
+    @field_validator("question")
+    @classmethod
+    def validate_question(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("Question cannot contain only whitespace.")
+
+        return value.strip()
+    
 
 class AskResponse(APIResponse):
     """Grounded answer returned by the RAG application."""

@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 
+from backend.exception_handlers import register_exception_handlers
 from backend.routes.documents import router as documents_router
 from backend.routes.health import router as health_router
 
@@ -8,6 +9,8 @@ app = FastAPI(
     description="An AI-powered document intelligence assistant.",
     version="0.1.0",
 )
+
+register = register_exception_handlers(app)
 
 
 @app.get("/", tags=["General"])
