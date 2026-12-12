@@ -1,10 +1,15 @@
-from fastapi import APIRouter, File, HTTPException, UploadFile, status
+"""Document management API routes."""
 
-from documind_ai.documents.document_manager import ingest_pdf
-from documind_ai.documents.pdf_processor import (
-    EncryptedPDFError,
-    InvalidPDFError,
-    NoExtractableTextError,
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
+
+from backend.dependencies.services import get_indexing_service
+from documind_ai.documents import document_manager
+from documind_ai.indexing.indexing_service import IndexingService
+from documind_ai.schemas.api import (
+    DocumentListResponse,
+    DocumentMetadataResponse,
+    DocumentUploadResponse,
+    IndexDocumentResponse,
 )
 
 router = APIRouter()
@@ -12,11 +17,14 @@ router = APIRouter()
 MAX_UPLOAD_SIZE = 20 * 1024 * 1024  # 20 MB
 
 
-@router.post("/upload", status_code=status.HTTP_201_CREATED)
-async def upload_document(file: UploadFile = File(...)) -> dict:
-    """
-    Upload a PDF, extract its text and create document chunks.
-    """
+@router.post(
+    "/upload",
+    response_model=DocumentUploadResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+async def upload_document(file: UploadFile = File(...)) -> DocumentUploadResponse:
+    """Upload a PDF, extract its text and create document chunks."""
+
     try:
         if not file.filename or not file.filename.lower().endswith(".pdf"):
             raise HTTPException(
@@ -38,33 +46,62 @@ async def upload_document(file: UploadFile = File(...)) -> dict:
                 detail="The uploaded file does not have a valid PDF header.",
             )
 
-        result = ingest_pdf(
+        result = document_manager.ingest_pdf(
             pdf_bytes=pdf_bytes,
             filename=file.filename,
         )
 
-        return {
-            "message": "Document uploaded and processed successfully.",
-            "document": result,
-        }
-
-    except EncryptedPDFError as exc:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=str(exc),
-        ) from exc
-
-    except InvalidPDFError as exc:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=str(exc),
-        ) from exc
-
-    except NoExtractableTextError as exc:
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=str(exc),
-        ) from exc
+        return DocumentUploadResponse(
+            message="Document uploaded and processed successfully.",
+            document=DocumentMetadataResponse.model_validate(result),
+        )
 
     finally:
         await file.close()
+
+
+@router.get(
+    "",
+    response_model=DocumentListResponse,
+    status_code=status.HTTP_200_OK,
+)
+async def list_uploaded_documents() -> DocumentListResponse:
+    """Return metadata for all successfully processed documents."""
+
+    documents = document_manager.list_documents()
+
+    return DocumentListResponse(
+        documents=[
+            DocumentMetadataResponse.model_validate(document) for document in documents
+        ],
+        count=len(documents),
+    )
+
+
+@router.get(
+    "/{document_id}",
+    response_model=DocumentMetadataResponse,
+    status_code=status.HTTP_200_OK,
+)
+async def get_uploaded_document(document_id: str) -> DocumentMetadataResponse:
+    """Return metadata for one processed document."""
+
+    document = document_manager.get_document(document_id)
+
+    return DocumentMetadataResponse.model_validate(document)
+
+
+@router.post(
+    "/{document_id}/index",
+    response_model=IndexDocumentResponse,
+    status_code=status.HTTP_200_OK,
+)
+async def index_uploaded_document(
+    document_id: str,
+    indexing_service: IndexingService = Depends(get_indexing_service),
+) -> IndexDocumentResponse:
+    """Generate embeddings and store a document's chunks in ChromaDB."""
+
+    result = indexing_service.index_document(document_id)
+
+    return IndexDocumentResponse.model_validate(result)
