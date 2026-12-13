@@ -25,4 +25,4 @@ async def home() -> dict[str, str]:
 
 app.include_router(health_router, prefix="/api/v1")
 app.include_router(documents_router, prefix="/api/v1/documents", tags=["Documents"])
-app.include_router(questions_router, prefix="/api/v1", tags=["Questions"])
+app.include_router(questions_router, prefix="/api/v1/ask", tags=["Questions"])
