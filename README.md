@@ -64,7 +64,7 @@ DocuMind AI sends document texts in small batches. The google-genai SDK supports
 5. Source attribution: Returns document IDs, page numbers and supporting excerpts.
 6. Abstention: Tells the user when the uploaded documents don't contain sufficient evidence.
 
-## THe RAG Architecture
+## The RAG Architecture
 
                   User question
                         ⬇️
@@ -82,6 +82,16 @@ Combines the question, evidence and grounding instructions.
 Coordinates the pipeline and calls the Gemini language model.
                         ⬇️
         Grounded answer + source references
+
+## API Endpoints
+
+- GET /
+- GET /api/v1/health
+- POST /api/v1/documents/upload
+- GET /api/v1/documents
+- GET /api/v1/documents/{document_id}
+- POST /api/v1/documents/{document_id}/index
+- POST /api/v1/ask
 
 ## Setup
 

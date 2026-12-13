@@ -11,7 +11,7 @@ app = FastAPI(
     version="0.1.0",
 )
 
-register = register_exception_handlers(app)
+register_exception_handlers(app)
 
 
 @app.get("/", tags=["General"])

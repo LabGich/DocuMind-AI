@@ -20,7 +20,7 @@ def get_settings() -> Settings:
     load_dotenv()
 
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    model = os.getenv("GEMINI_MODEL", "gemini-4-hydrogen").strip()
+    model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
     gemini_embedding_model = os.getenv("GEMINI_EMBEDDING_MODEL", "gemini-embedding-001")
     embedding_dimension = int(os.getenv("EMBEDDING_DIMENSION", "768"))
     chroma_persist_directory = os.getenv("CHROMA_PERSIST_DIRECTORY", "data/chroma")
