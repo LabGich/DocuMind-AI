@@ -8,7 +8,6 @@ from frontend.components.document_library import (
 )
 from frontend.components.sidebar import render_sidebar
 
-
 st.set_page_config(
     page_title="DocuMind AI",
     page_icon="📚",
