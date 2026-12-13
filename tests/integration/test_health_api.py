@@ -3,7 +3,6 @@ from fastapi.testclient import TestClient
 
 from backend.routes import health
 
-
 app = FastAPI()
 app.include_router(health.router, prefix="/api/v1")
 client = TestClient(app)
