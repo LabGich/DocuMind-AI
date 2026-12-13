@@ -1,3 +1,4 @@
+
 """Configuration for the DocuMind AI frontend."""
 
 import os
@@ -5,7 +6,9 @@ from dataclasses import dataclass
 from functools import lru_cache
 from urllib.parse import urlsplit
 
+import streamlit as st
 from dotenv import load_dotenv
+from streamlit.errors import StreamlitSecretNotFoundError
 
 
 @dataclass(frozen=True)
@@ -16,6 +19,20 @@ class FrontendSettings:
     api_timeout: float
 
 
+def _get_setting(name: str, default: str) -> str:
+    """Read a setting from environment variables or Streamlit secrets."""
+
+    environment_value = os.getenv(name)
+
+    if environment_value is not None:
+        return environment_value
+
+    try:
+        return str(st.secrets.get(name, default))
+    except StreamlitSecretNotFoundError:
+        return default
+
+
 @lru_cache
 def get_frontend_settings() -> FrontendSettings:
     """Load and validate frontend settings."""
@@ -23,7 +40,7 @@ def get_frontend_settings() -> FrontendSettings:
     load_dotenv()
 
     backend_base_url = (
-        os.getenv(
+        _get_setting(
             "DOCUMIND_API_URL",
             "http://127.0.0.1:8000",
         )
@@ -31,7 +48,7 @@ def get_frontend_settings() -> FrontendSettings:
         .rstrip("/")
     )
 
-    timeout_value = os.getenv("DOCUMIND_API_TIMEOUT", "30")
+    timeout_value = _get_setting("DOCUMIND_API_TIMEOUT", "30")
 
     try:
         api_timeout = float(timeout_value)
