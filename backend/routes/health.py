@@ -1,4 +1,3 @@
-
 """Application health and readiness endpoints."""
 
 import logging
@@ -67,9 +66,7 @@ def readiness_check() -> JSONResponse:
 
     return JSONResponse(
         status_code=(
-            status.HTTP_200_OK
-            if ready
-            else status.HTTP_503_SERVICE_UNAVAILABLE
+            status.HTTP_200_OK if ready else status.HTTP_503_SERVICE_UNAVAILABLE
         ),
         content=response,
     )
