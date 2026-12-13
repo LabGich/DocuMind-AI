@@ -67,19 +67,20 @@ DocuMind AI sends document texts in small batches. The google-genai SDK supports
 ## THe RAG Architecture
 
                   User question
-                        |
+                        ⬇️
                   Retriever
 Embeds the question and searches ChromaDB for relevant chunks.
-                        |
+                        ⬇️
                   Context builder
-Organises retrieved chunks, expands neighbouring context where useful and prepares source references.
-                        |
+Organises retrieved chunks, expands neighbouring context where useful 
+and prepares source references.
+                        ⬇️
                   Prompt builder
 Combines the question, evidence and grounding instructions.
-                        |
+                        ⬇️
                   RAG service
 Coordinates the pipeline and calls the Gemini language model.
-                        |
+                        ⬇️
         Grounded answer + source references
 
 ## Setup
