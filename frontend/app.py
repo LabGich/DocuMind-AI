@@ -3,6 +3,7 @@
 import streamlit as st
 
 from frontend.api_client import APIClient
+from frontend.components.chat import render_chat_interface
 from frontend.components.document_library import (
     render_document_library,
 )
@@ -28,12 +29,7 @@ def main() -> None:
             render_document_library(api_client)
 
         elif page == "Ask documents":
-            st.title("Ask your documents")
-
-            st.info(
-                "The document question-answering interface "
-                "will be implemented in Stage 4."
-            )
+            render_chat_interface(api_client)
 
     finally:
         api_client.close()
