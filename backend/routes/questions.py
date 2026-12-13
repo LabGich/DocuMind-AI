@@ -10,7 +10,7 @@ router = APIRouter()
 
 
 @router.post(
-    "/ask",
+    "",
     response_model=AskResponse,
     status_code=status.HTTP_200_OK,
 )
